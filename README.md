@@ -1,69 +1,97 @@
 # ResearchVault
 
-ResearchVault is a lightweight workspace for paper reading, structured note-taking, and reviewer-style analysis.
+ResearchVault is a lightweight workspace for two recurring research tasks:
 
-## What This Workspace Contains
+- reading papers and turning them into structured notes
+- reviewing papers and drafting bilingual review comments
 
-- `.agents/skills/paper-reading/`: the main reusable skill for reading and analyzing papers
-- `.agents/skills/paper-review/`: the main reusable skill for drafting bilingual paper reviews
-- `assets/`: shared output templates
-- `references/`: review rubrics and domain-specific checklists
-- `literatures/pdfs/`: source paper files
-- `literatures/notes/`: generated reading notes
-- `reviews/pdfs/`: review manuscripts
-- `reviews/reports/`: generated review reports
-- `AGENTS.md`: agent-oriented workspace guide
+It is designed for an agent-assisted workflow, but the folder structure is simple enough to use manually as well.
 
-## Recommended Workflow
+## What It Supports
 
-1. Put the paper PDF in `literatures/pdfs/`.
-2. Run `scripts/scan-literatures.ps1` to find only new or changed PDFs.
-3. Use the `paper-reading` skill to analyze the pending papers.
-4. Generate a structured note with the template in `assets/paper-note-template.md`.
-5. Save the final note in `literatures/notes/`.
+- Incremental paper reading
+  Only newly added or changed PDFs in `literatures/pdfs/` need attention.
+- Structured note writing
+  Reading notes are organized with reusable templates, rubrics, and domain checklists.
+- Bilingual paper review drafting
+  Review manuscripts and review reports are separated from daily literature reading.
+- Reusable agent skills
+  The workspace includes dedicated skills for `paper-reading` and `paper-review`.
 
-For conference reviewing:
+## Repository Structure
 
-1. Put the submission PDF in `reviews/pdfs/`.
-2. Use the `paper-review` skill to assess the paper.
-3. Draft bilingual review comments with the template in `assets/paper-review-template.md`.
-4. Save the final review in `reviews/reports/`.
+```text
+ResearchVault/
+├─ .agents/skills/
+│  ├─ paper-reading/
+│  └─ paper-review/
+├─ assets/
+├─ references/
+├─ literatures/
+│  ├─ pdfs/
+│  ├─ notes/
+│  └─ index.json
+├─ reviews/
+│  ├─ pdfs/
+│  └─ reports/
+├─ scripts/
+├─ AGENTS.md
+└─ README.md
+```
+
+## Quick Start
+
+### Read papers
+
+1. Put PDFs into `literatures/pdfs/`.
+2. Run:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\scan-literatures.ps1
+```
+
+3. To list only the newest pending papers, run:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\get-latest-pending.ps1
+```
+
+4. Use the `paper-reading` workflow to analyze pending papers.
+5. Save notes in `literatures/notes/`.
+
+### Review papers
+
+1. Put review manuscripts into `reviews/pdfs/`.
+2. Use the `paper-review` workflow to assess the submission.
+3. Draft bilingual review comments with `assets/paper-review-template.md`.
+4. Save final reports in `reviews/reports/`.
 
 ## Naming Convention
 
-Use stable, searchable filenames so papers and notes stay paired over time.
+Use stable, searchable filenames so papers and outputs stay paired over time.
 
-### Paper PDFs
+- Paper PDFs: `FirstAuthorYear_ShortTitle.pdf`
+- Reading notes: `FirstAuthorYear_ShortTitle.notes.md`
+- Review reports: `FirstAuthorYear_ShortTitle.review.md`
 
-Prefer:
+If the first author or year is unclear, use a concise title-based name and keep related files aligned by stem.
 
-- `FirstAuthorYear_ShortTitle.pdf`
+## Incremental Reading
 
-Example:
+This workspace supports incremental reading so you do not need to reread every PDF each time.
 
-- `Mnih2015_HumanLevelControl.pdf`
+- `literatures/index.json` stores the latest scan result for each PDF.
+- `scripts/scan-literatures.ps1` compares current PDFs against the index.
+- Only papers marked as new, updated, missing notes, or stale notes need attention.
 
-### Reading Notes
+Typical statuses:
 
-Prefer:
+- `new_pdf`
+- `updated_pdf`
+- `missing_note`
+- `stale_note`
 
-- `FirstAuthorYear_ShortTitle.notes.md`
-
-Example:
-
-- `Mnih2015_HumanLevelControl.notes.md`
-
-If the first author or year is unclear, use a concise title-based name and keep the note filename aligned with the PDF filename.
-
-### Review Reports
-
-Prefer:
-
-- `FirstAuthorYear_ShortTitle.review.md`
-
-Example:
-
-- `Mnih2015_HumanLevelControl.review.md`
+In this workspace, "latest papers" means the most recently modified PDFs whose status is not `up_to_date`.
 
 ## Writing Standard
 
@@ -73,50 +101,17 @@ Example:
 - Record both strengths and unresolved weaknesses.
 - Keep Chinese and English review comments aligned in substance.
 
-## Incremental Reading
+## Scope
 
-This workspace supports incremental reading so you do not need to reread every PDF each time.
-
-- `literatures/index.json` stores the last scan result for each PDF.
-- `scripts/scan-literatures.ps1` compares current PDFs against the index.
-- The script flags only papers that are new, updated, missing notes, or have stale notes.
-
-Run:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\scan-literatures.ps1
-```
-
-To list the newest pending papers only:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\get-latest-pending.ps1
-```
-
-Typical statuses:
-
-- `new_pdf`: the PDF was never indexed before
-- `updated_pdf`: the PDF content changed since the last scan
-- `missing_note`: no matching `.notes.md` file exists yet
-- `stale_note`: the note is older than the PDF
-
-In this workspace, "latest papers" means the most recently modified PDFs whose status is not `up_to_date`.
-
-## Current Scope
-
-This workspace is optimized for:
+This workspace is especially suitable for:
 
 - AI and machine learning papers
-- Brain-inspired computing
-- Neuromorphic navigation
-- Computational neuroscience
+- brain-inspired computing
+- neuromorphic navigation
+- computational neuroscience
 
-The structure is general enough to support other technical domains as well.
+It can also be adapted for other technical research domains.
 
-## Review Scope
+## License
 
-This workspace also supports:
-
-- top-conference style reviewing
-- bilingual review drafting in Chinese and English
-- rebuttal-facing question generation
+This project is licensed under the Apache-2.0 License. See [LICENSE](./LICENSE).
