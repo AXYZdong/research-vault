@@ -1,0 +1,33 @@
+﻿{
+    "generatedAtUtc":  "2026-05-10T06:27:20.0239194Z",
+    "documents":  [
+                      {
+                          "pdfRelativePath":  "literatures/pdfs/[NeurIPS 2024] Learning Place Cell Representations and Context-Dependent Remapping.pdf",
+                          "pdfFileName":  "[NeurIPS 2024] Learning Place Cell Representations and Context-Dependent Remapping.pdf",
+                          "noteRelativePath":  "literatures/notes/[NeurIPS 2024] Learning Place Cell Representations and Context-Dependent Remapping.notes.md",
+                          "sha256":  "6932CF5C402137F5EF2D2FEA11DB148AB1A4B01477BEF58E386AE8E6709C75E6",
+                          "pdfLastWriteTimeUtc":  "2026-02-02T10:00:58.6509526Z",
+                          "pdfLastWriteTicksUtc":  639056232586509526,
+                          "noteExists":  true,
+                          "status":  "up_to_date",
+                          "reasons":  [
+
+                                      ],
+                          "lastScannedAtUtc":  "2026-05-10T06:27:20.0099197Z"
+                      },
+                      {
+                          "pdfRelativePath":  "literatures/pdfs/Stentiford 等 - 2022 - A Spiking Neural Network Model of Rodent Head Direction Calibrated With Landmark Free Learning.pdf",
+                          "pdfFileName":  "Stentiford 等 - 2022 - A Spiking Neural Network Model of Rodent Head Direction Calibrated With Landmark Free Learning.pdf",
+                          "noteRelativePath":  "literatures/notes/Stentiford 等 - 2022 - A Spiking Neural Network Model of Rodent Head Direction Calibrated With Landmark Free Learning.notes.md",
+                          "sha256":  "0C6E34E5989CC59C95C026B02AE4B846CA7E647084757FCDB430CEFBF0EC9730",
+                          "pdfLastWriteTimeUtc":  "2026-01-12T13:32:50.0804652Z",
+                          "pdfLastWriteTicksUtc":  639038215700804652,
+                          "noteExists":  true,
+                          "status":  "up_to_date",
+                          "reasons":  [
+
+                                      ],
+                          "lastScannedAtUtc":  "2026-05-10T06:27:20.0239194Z"
+                      }
+                  ]
+}

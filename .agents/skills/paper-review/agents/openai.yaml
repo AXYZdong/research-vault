@@ -1,0 +1,4 @@
+interface:
+  display_name: "Paper Review"
+  short_description: "Draft bilingual paper review comments."
+  default_prompt: "Use $paper-review to assess this paper and produce a bilingual review."
